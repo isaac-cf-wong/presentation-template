@@ -251,7 +251,7 @@
     max-height: none;
 }
 
-/* ===== Title slide: \3c !-- .slide: class="kul-title" --> ===== */
+/* ===== Title slide: slide class "kul-title" ===== */
 
 /* Title, section and closing slides draw their background in ::before,
    behind the content and reaching past the slide edges, and the logo in
@@ -334,7 +334,7 @@
     height: 469px;
 }
 
-/* ===== Section header: \3c !-- .slide: class="kul-section" --> ===== */
+/* ===== Section header: slide class "kul-section" ===== */
 
 .reveal .slides section.kul-section {
     padding: 458px 580px 0 60px;
@@ -372,7 +372,7 @@
     height: 529px;
 }
 
-/* ===== Closing slide: \3c !-- .slide: class="kul-end" --> ===== */
+/* ===== Closing slide: slide class "kul-end" ===== */
 
 .reveal .slides section.kul-end {
     padding: 598px 60px 0;
