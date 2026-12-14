@@ -23,7 +23,6 @@
     --kul-accent-red: #f0776e;
     --kul-visited-link: #1d8db0;
     --kul-font: arial, helvetica, sans-serif;
-
     --kul-footer-height: 68px;
 
     /* How far coloured areas reach past the slide edges. The canvas keeps
@@ -58,6 +57,7 @@
 
 /* Every slide fills the canvas so the footer bar can sit at its bottom.
    Content area: x 60-1220, title band y 22-143, body y 174-643. */
+
 .reveal .slides section:not(.stack) {
     box-sizing: border-box;
     height: 720px;
@@ -67,6 +67,7 @@
 /* ===== Content slides ===== */
 
 /* The first heading is the slide title, vertically centred in its band. */
+
 .reveal .slides section > :is(h1, h2):first-child {
     display: flex;
     align-items: center;
@@ -94,6 +95,7 @@
 
 /* Bullet at the left margin, text indented 24 px; each level a further
    48 px, as in the PowerPoint master. */
+
 .reveal ul,
 .reveal ol {
     display: block;
@@ -207,13 +209,11 @@
 
 /* The bar itself, continued as solid colour past the slide edges and down
    to the bottom of the window */
+
 .reveal .kul-footer::before {
     content: '';
     position: absolute;
-    top: 0;
-    right: calc(-1 * var(--kul-bleed));
-    bottom: calc(-1 * var(--kul-bleed));
-    left: calc(-1 * var(--kul-bleed));
+    inset: 0 calc(-1 * var(--kul-bleed)) calc(-1 * var(--kul-bleed));
     background: linear-gradient(
         90deg,
         var(--kul-blue) var(--kul-bleed),
@@ -251,11 +251,12 @@
     max-height: none;
 }
 
-/* ===== Title slide: <!-- .slide: class="kul-title" --> ===== */
+/* ===== Title slide: \3c !-- .slide: class="kul-title" --> ===== */
 
 /* Title, section and closing slides draw their background in ::before,
    behind the content and reaching past the slide edges, and the logo in
    ::after. */
+
 .reveal .slides section:is(.kul-title, .kul-section, .kul-end) {
     isolation: isolate;
 }
@@ -264,10 +265,7 @@
     content: '';
     position: absolute;
     z-index: -1;
-    top: calc(-1 * var(--kul-bleed));
-    right: calc(-1 * var(--kul-bleed));
-    bottom: calc(-1 * var(--kul-bleed));
-    left: calc(-1 * var(--kul-bleed));
+    inset: calc(-1 * var(--kul-bleed));
 }
 
 .reveal .slides section:is(.kul-title, .kul-end)::after {
@@ -281,6 +279,7 @@
 }
 
 /* White strip above y = 68 px (the window background), gradient below */
+
 .reveal .slides section.kul-title::before {
     top: 68px;
     background: linear-gradient(
@@ -313,11 +312,13 @@
 }
 
 /* White text and links on the dark title, closing and call-out blocks */
+
 .reveal :is(.kul-title, .kul-end, .kul-box) a {
     color: #fff;
 }
 
 /* Optional picture on the right of the title or section slide */
+
 .reveal .kul-title p > img,
 .reveal .kul-section p > img {
     position: absolute;
@@ -333,19 +334,21 @@
     height: 469px;
 }
 
-/* ===== Section header: <!-- .slide: class="kul-section" --> ===== */
+/* ===== Section header: \3c !-- .slide: class="kul-section" --> ===== */
 
 .reveal .slides section.kul-section {
     padding: 458px 580px 0 60px;
 }
 
 /* Light blue down to the footer bar */
+
 .reveal .slides section.kul-section::before {
     bottom: calc(720px - 652px);
     background: var(--kul-light-blue);
 }
 
 /* "kul-section white" drops the light-blue background */
+
 .reveal .slides section.kul-section.white::before {
     content: none;
 }
@@ -369,7 +372,7 @@
     height: 529px;
 }
 
-/* ===== Closing slide: <!-- .slide: class="kul-end" --> ===== */
+/* ===== Closing slide: \3c !-- .slide: class="kul-end" --> ===== */
 
 .reveal .slides section.kul-end {
     padding: 598px 60px 0;
@@ -411,6 +414,7 @@
 /* ===== Reusable blocks ===== */
 
 /* Two equal columns, as in the "Two Content" layout */
+
 .reveal .kul-columns {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -419,6 +423,7 @@
 }
 
 /* Solid KU Leuven blue call-out box with white text */
+
 .reveal .kul-box {
     background: var(--kul-blue);
     color: #fff;
@@ -430,12 +435,14 @@
 }
 
 /* Light-blue panel */
+
 .reveal .kul-panel {
     background: var(--kul-light-blue);
     padding: 18px 22px;
 }
 
 /* Small or secondary text */
+
 .reveal .kul-small {
     font-size: 24px;
 }
