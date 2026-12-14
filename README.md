@@ -184,6 +184,57 @@ For a fully custom theme, copy an existing theme out of
 `node_modules/reveal.js/dist/theme/` into `css/`, edit it, and point the
 `<link id="theme">` tag at your new file.
 
+## 🏛️ KU Leuven Style
+
+`kuleuven.html` is a second deck that follows the KU Leuven corporate 16:9
+PowerPoint template: Arial type, the KU Leuven colour scheme, a blue gradient
+footer bar with slide number, footer text and logo, and the title, section and
+closing layouts.
+
+Open it at `http://localhost:8000/kuleuven.html` after `npm start`. The deck
+uses its own files, so the default theme is unaffected:
+
+| File                       | Purpose                               |
+| -------------------------- | ------------------------------------- |
+| `kuleuven.html`            | Entry point and Reveal configuration  |
+| `css/kuleuven.css`         | Colours, typography and layouts       |
+| `js/kuleuven.js`           | Adds the footer bar to content slides |
+| `images/kuleuven/logo.png` | KU Leuven logo                        |
+| `slides/kuleuven/*.md`     | Example slides showing each layout    |
+
+Choose a layout at the top of a slide in Markdown:
+
+```markdown
+<!-- .slide: class="kul-title" -->
+
+# Presentation title
+
+Your Name
+```
+
+| Class               | Layout                                    |
+| ------------------- | ----------------------------------------- |
+| _(none)_            | Title and content, with footer bar        |
+| `kul-title`         | Title slide; an image becomes the picture |
+| `kul-section`       | Section header on light blue              |
+| `kul-section white` | Section header on white                   |
+| `kul-end`           | Closing slide                             |
+
+Set the footer text and date in `Reveal.initialize` in `kuleuven.html`:
+
+```js
+kuleuven: { footer: 'Faculty, department, unit', date: '' },
+```
+
+Add `data-no-footer` to a slide to omit its footer bar. Helper classes:
+`kul-columns` (two columns), `kul-box` (solid blue call-out), `kul-panel`
+(light-blue panel) and `kul-small` (smaller text). The layouts are drawn on a
+fixed 1280 × 720 canvas, so keep `width`, `height`, `margin: 0` and
+`center: false` as set in `kuleuven.html`.
+
+The KU Leuven name and logo are trademarks of KU Leuven; use this style only for
+presentations made on behalf of KU Leuven, following its house style rules.
+
 ## 🎮 Controls
 
 - **Navigation**: Arrow keys, space bar, or on-screen controls
