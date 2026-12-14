@@ -53,11 +53,13 @@ function copyFiles() {
             // Create dist directory
             fs.mkdirSync('dist', { recursive: true })
 
-            // Copy main HTML file
-            if (fs.existsSync('index.html')) {
-                fs.copyFileSync('index.html', 'dist/index.html')
-                console.log('✅ Copied index.html')
-            }
+            // Copy the HTML entry points (default and KU Leuven decks)
+            ;['index.html', 'kuleuven.html'].forEach((file) => {
+                if (fs.existsSync(file)) {
+                    fs.copyFileSync(file, `dist/${file}`)
+                    console.log(`✅ Copied ${file}`)
+                }
+            })
 
             // Copy directories if they exist
             const dirsToCopy = ['css', 'js', 'images', 'videos', 'slides']
@@ -150,7 +152,13 @@ function serve(done) {
 
     // Watch for file changes
     gulp.watch(
-        ['index.html', 'css/**/*.css', 'js/**/*.js', 'images/**/*'],
+        [
+            '*.html',
+            'css/**/*.css',
+            'js/**/*.js',
+            'images/**/*',
+            'slides/**/*.md',
+        ],
         function (cb) {
             console.log('📝 File change detected, reloading browser...')
             return gulp.src('index.html').pipe(connect.reload())
