@@ -2,6 +2,6 @@
 
 # Thank you
 
-your.name@kuleuven.be
+<your.name@kuleuven.be>
 
 Notes: Closing slide.

@@ -4,9 +4,10 @@ MD013: false
 MD003:
     style: atx
 
-# Enforce consistent list indentation
+# Enforce consistent list indentation (4 spaces, matching Prettier's
+# tabWidth so the two tools agree on nested lists)
 MD007:
-    indent: 2
+    indent: 4
 
 # Allow multiple consecutive blank lines for flexibility
 MD012: false
