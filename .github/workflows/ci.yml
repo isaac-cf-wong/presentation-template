@@ -35,6 +35,23 @@ jobs:
             - name: Build presentation
               run: npm run build
 
+    release-tooling:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+            - name: Install uv
+              uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+              with:
+                  python-version: '3.13'
+
+            # scripts/release_version.py picks the scheduled release's tag; a wrong
+            # answer would publish a tag that cannot be taken back.
+            - name: Test the release version rule
+              run: uv run --frozen --group test pytest -q
+
     build:
         runs-on: ubuntu-latest
         needs: test

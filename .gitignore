@@ -84,3 +84,6 @@ custom-config.js
 
 # Lighthourse reports
 .lighthouseci/
+
+# Python bytecode (release tooling and its tests)
+__pycache__/

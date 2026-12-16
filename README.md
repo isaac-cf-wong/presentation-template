@@ -120,8 +120,11 @@ presentation-template/
 │   └── reveal-config.md      # Reveal.js configuration reference
 ├── gulpfile.js               # Gulp tasks (serve / build / preview / test)
 ├── package.json              # npm dependencies and scripts
-├── pyproject.toml            # Python tooling (uv, prek, git-cliff)
+├── pyproject.toml            # Python tooling (uv, prek, git-cliff, pytest)
 ├── cliff.toml                # git-cliff changelog configuration
+├── scripts/
+│   └── release_version.py    # Holds the major at 0 for scheduled releases
+├── tests/                    # Tests for the release tooling (pytest)
 ├── .pre-commit-config.yaml   # Pre-commit hook configuration
 └── .github/
     └──  workflows/            # CI, publish, release, CodeQL, etc.
@@ -415,12 +418,21 @@ options, or the
 This template ships with a number of GitHub Actions workflows under
 [`.github/workflows/`](.github/workflows/):
 
-- **`ci.yml`** — Test + build matrix on Node.js 18.x / 20.x
+- **`ci.yml`** — Test + build matrix on Node.js 18.x / 20.x, plus the
+  release-tooling tests
 - **`publish.yml`** — Build and deploy `dist/` to GitHub Pages on push to `main`
 - **`release.yml`** — Creates a GitHub Release with a
   [git-cliff](https://git-cliff.org/)-generated changelog
-- **`draft-release.yml`** / **`scheduled-release.yml`** — Maintain a rolling
-  draft release
+- **`draft-release.yml`** — Maintains a rolling draft release on every push to
+  `main`
+- **`scheduled-release.yml`** — Every Tuesday, if `main` has new commits, tags
+  the next version from the Conventional Commit history and publishes the
+  release. While the version is `0.x.y`, a breaking change bumps the minor
+  (`v0.3.0` → `v0.4.0`), not the major. To release `v1.0.0`, run the workflow by
+  hand with **allow_major_bump** ticked. From `1.x` on, a breaking change always
+  bumps the major. The rule lives in
+  [`scripts/release_version.py`](scripts/release_version.py) and is tested in
+  CI.
 - **`semantic-pr-title.yml`** — Enforces Conventional Commit-style PR titles
 - **`codeql.yml`** — Static analysis with GitHub CodeQL
 
