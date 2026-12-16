@@ -1,14 +1,15 @@
 /* KU Leuven theme for the presentation template.
 
-   Reproduces the KU Leuven corporate 16:9 PowerPoint template on a
+   Follows the KU Leuven corporate 16:9 PowerPoint template on a
    1280 x 720 reveal.js canvas: Arial type, the KU Leuven colour scheme,
    a blue gradient footer bar with slide number, footer text and logo, and
-   dedicated title, section and closing layouts.
+   dedicated title, section and closing layouts. Content slides are set in
+   an academic style: compact titles over a thin rule, denser body text,
+   beamer-like blocks, booktabs tables.
 
-   Load after the reveal.js "white" theme (see kuleuven.html). Every
-   position below is the PowerPoint geometry converted to pixels on the
-   1280 x 720 canvas, so keep `width: 1280, height: 720, margin: 0,
-   center: false` in Reveal.initialize. */
+   Load after the reveal.js "white" theme (see index.html). Positions are
+   pixels on the 1280 x 720 canvas, so keep `width: 1280, height: 720,
+   margin: 0, center: false` in Reveal.initialize. */
 
 :root {
     /* KU Leuven colour scheme (theme colours of the corporate template) */
@@ -25,6 +26,11 @@
     --kul-font: arial, helvetica, sans-serif;
     --kul-footer-height: 68px;
 
+    /* Text and rule colours of the academic content style */
+    --kul-ink: #1a2330;
+    --kul-muted: #5b6b7b;
+    --kul-hairline: #c3d3e2;
+
     /* How far coloured areas reach past the slide edges. The canvas keeps
        its 16:9 shape, so a window of any other shape shows bands beside or
        above the slide; the colours continue into them instead of stopping
@@ -34,8 +40,8 @@
     /* reveal.js theme variables */
     --r-background-color: #fff;
     --r-main-font: var(--kul-font);
-    --r-main-font-size: 32px;
-    --r-main-color: var(--kul-dark-blue);
+    --r-main-font-size: 24px;
+    --r-main-color: var(--kul-ink);
     --r-heading-font: var(--kul-font);
     --r-heading-color: var(--kul-blue);
     --r-heading-line-height: 1.1;
@@ -55,8 +61,7 @@
     text-align: left;
 }
 
-/* Every slide fills the canvas so the footer bar can sit at its bottom.
-   Content area: x 60-1220, title band y 22-143, body y 174-643. */
+/* Every slide fills the canvas so the footer bar can sit at its bottom. */
 
 .reveal .slides section:not(.stack) {
     box-sizing: border-box;
@@ -66,35 +71,45 @@
 
 /* ===== Content slides ===== */
 
-/* The first heading is the slide title, vertically centred in its band. */
+/* The first heading is the slide title: bold, sitting on a thin rule.
+   Body area below it: y 142-642. */
 
-.reveal .slides section > :is(h1, h2):first-child {
+.reveal
+    .slides
+    section:not(.kul-title, .kul-section, .kul-end)
+    > :is(h1, h2):first-child {
     display: flex;
-    align-items: center;
-    min-height: 121px;
-    margin: 0 0 31px;
-    font-size: 53px; /* 40 pt */
+    align-items: flex-end;
+    min-height: 74px;
+    margin: 0 0 24px;
+    border-bottom: 2px solid var(--kul-blue);
+    padding-bottom: 8px;
+    font-size: 38px;
+    font-weight: 700;
 }
 
 .reveal h3 {
-    font-size: 32px;
+    margin: 0 0 10px;
+    color: var(--kul-blue);
+    font-size: 22px;
     font-weight: 700;
+    line-height: 1.2;
 }
 
 .reveal h4 {
     color: var(--kul-dark-blue);
-    font-size: 27px;
+    font-size: 20px;
     font-weight: 700;
 }
 
 .reveal p,
 .reveal li {
-    font-size: 32px; /* 24 pt */
-    line-height: 1.25;
+    color: var(--kul-ink);
+    font-size: 24px;
+    line-height: 1.3;
 }
 
-/* Bullet at the left margin, text indented 24 px; each level a further
-   48 px, as in the PowerPoint master. */
+/* Bullet at the left margin, text indented; each level a further 36 px */
 
 .reveal ul,
 .reveal ol {
@@ -104,7 +119,7 @@
 }
 
 .reveal li > :is(ul, ol) {
-    margin-left: 48px;
+    margin-left: 36px;
 }
 
 .reveal ul ul,
@@ -113,16 +128,16 @@
 }
 
 .reveal li {
-    margin-top: 13px; /* 10 pt before each paragraph */
+    margin-top: 8px;
 }
 
 .reveal li li {
-    margin-top: 7px;
+    margin-top: 6px;
 }
 
 .reveal li li li,
 .reveal li li li li {
-    font-size: 27px; /* 20 pt */
+    font-size: 20px;
 }
 
 .reveal ul li::marker {
@@ -130,33 +145,36 @@
 }
 
 .reveal a {
-    text-decoration: underline;
+    border-bottom: 1px solid var(--kul-accent-blue);
+    text-decoration: none;
 }
 
 .reveal strong {
     color: var(--kul-blue);
 }
 
-/* ===== Tables ===== */
+/* ===== Tables: booktabs rules, no fills ===== */
 
 .reveal table {
     margin: 0;
-    font-size: 24px;
+    border-collapse: collapse;
+    border-top: 2px solid var(--kul-dark-blue);
+    border-bottom: 2px solid var(--kul-dark-blue);
+    font-size: 20px;
 }
 
 .reveal table th {
-    background: var(--kul-blue);
-    color: #fff;
+    border-bottom: 1px solid var(--kul-dark-blue);
+    color: var(--kul-dark-blue);
 }
 
 .reveal table th,
 .reveal table td {
-    border-bottom: 1px solid var(--kul-light-blue);
-    padding: 0.35em 0.7em;
+    padding: 0.3em 0.7em;
 }
 
-.reveal table tbody tr:nth-child(even) {
-    background: var(--kul-light-blue);
+.reveal table td {
+    border-bottom: 0;
 }
 
 /* ===== Code ===== */
@@ -165,7 +183,7 @@
     width: 100%;
     margin: 0.4em 0;
     box-shadow: none;
-    font-size: 20px;
+    font-size: 18px;
 }
 
 .reveal pre code {
@@ -182,15 +200,16 @@
 /* ===== Images ===== */
 
 .reveal img {
+    display: block;
     max-width: 100%;
-    max-height: 469px;
+    max-height: 500px;
     margin: 0;
 }
 
 .reveal .caption {
     margin-top: 8px;
     color: var(--kul-blue);
-    font-size: 18px;
+    font-size: 16px;
 }
 
 /* ===== Footer bar (added to every content slide by js/kuleuven.js) ===== */
@@ -296,19 +315,37 @@
     height: 76px;
 }
 
+/* The title ends at y = 380 px, leaving room for a subtitle below it */
+
 .reveal .slides section.kul-title > :is(h1, h2):first-child {
+    display: flex;
     position: absolute;
-    top: 113px;
+    top: 150px;
     left: 60px;
     width: 640px;
-    height: 423px;
+    height: 230px;
+    align-items: flex-end;
     margin: 0;
     color: #fff;
+    font-size: 46px;
+    font-weight: 700;
 }
 
 .reveal .kul-title p {
     margin: 0;
     color: #fff;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.reveal .kul-title p.kul-subtitle {
+    position: absolute;
+    top: 400px;
+    left: 60px;
+    width: 640px;
+    color: var(--kul-light-blue);
+    font-size: 26px;
+    line-height: 1.3;
 }
 
 /* White text and links on the dark title, closing and call-out blocks */
@@ -334,6 +371,64 @@
     height: 469px;
 }
 
+/* Optional white panel in the picture area instead: authors, affiliations
+   and partner logos */
+
+.reveal .kul-title .kul-title-panel {
+    position: absolute;
+    top: 174px;
+    left: 761px;
+    box-sizing: border-box;
+    width: 459px;
+    background: #fff;
+    padding: 24px 26px 26px;
+}
+
+.reveal .kul-title .kul-title-panel p {
+    color: var(--kul-dark-blue);
+}
+
+.reveal .kul-title .kul-title-panel a {
+    color: var(--kul-blue);
+}
+
+.reveal .kul-title-panel .kul-authors {
+    margin: 0 0 12px;
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.reveal .kul-title-panel .kul-presenter {
+    color: var(--kul-blue);
+    font-weight: 700;
+}
+
+.reveal .kul-title-panel .kul-affiliations {
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.reveal .kul-title-panel sup {
+    font-size: 0.65em;
+}
+
+.reveal .kul-logos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px 16px;
+    place-items: center center;
+    margin-top: 26px;
+    border-top: 1px solid var(--kul-hairline);
+    padding-top: 22px;
+}
+
+.reveal .kul-logos img {
+    width: auto;
+    max-width: 120px;
+    height: 44px;
+    object-fit: contain;
+}
+
 /* ===== Section header: slide class "kul-section" ===== */
 
 .reveal .slides section.kul-section {
@@ -354,6 +449,7 @@
 }
 
 .reveal .slides section.kul-section > :is(h1, h2):first-child {
+    display: flex;
     position: absolute;
     top: 189px;
     left: 60px;
@@ -361,6 +457,8 @@
     height: 251px;
     align-items: flex-end;
     margin: 0;
+    font-size: 46px;
+    font-weight: 700;
 }
 
 .reveal .kul-section p {
@@ -395,11 +493,13 @@
 }
 
 .reveal .slides section.kul-end > :is(h1, h2):first-child {
+    display: flex;
     position: absolute;
     top: 54px;
     left: 61px;
     width: 1159px;
     height: 544px;
+    align-items: center;
     justify-content: center;
     margin: 0;
     color: #fff;
@@ -409,17 +509,101 @@
 .reveal .kul-end p {
     margin: 0;
     color: #fff;
+    font-size: 20px;
 }
 
 /* ===== Reusable blocks ===== */
 
-/* Two equal columns, as in the "Two Content" layout */
+/* Small label above the slide title. Put it after the heading in Markdown
+   so the heading stays the slide's first child. */
+
+.reveal .kul-eyebrow {
+    position: absolute;
+    top: 20px;
+    left: 60px;
+    margin: 0;
+    color: var(--kul-muted);
+    font-size: 15px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* Columns, as in the "Two Content" layout; add "three" for three columns
+   and "ruled" for hairlines between plain (non-block) columns */
 
 .reveal .kul-columns {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 26px;
     align-items: start;
+}
+
+.reveal .kul-columns.three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.reveal .kul-columns.ruled > :not(.kul-block) {
+    border-left: 1px solid var(--kul-hairline);
+    padding-left: 18px;
+}
+
+.reveal .kul-columns.ruled > :not(.kul-block):first-child {
+    border-left: 0;
+    padding-left: 0;
+}
+
+/* Block: a header strip (the first h3) over a white body with a hairline
+   border; "highlight" gives it a solid KU Leuven blue header */
+
+.reveal .kul-block {
+    border: 1px solid var(--kul-hairline);
+    background: #fff;
+    padding: 0 16px 12px;
+}
+
+.reveal .kul-block > h3:first-child {
+    margin: 0 -16px 12px;
+    background: var(--kul-light-blue);
+    padding: 8px 16px;
+    color: var(--kul-dark-blue);
+    font-size: 20px;
+}
+
+.reveal .kul-block.highlight {
+    border-color: var(--kul-blue);
+}
+
+.reveal .kul-block.highlight > h3:first-child {
+    background: var(--kul-blue);
+    color: #fff;
+}
+
+.reveal .kul-block > h3 a {
+    border-bottom: 0;
+    color: inherit;
+}
+
+.reveal .kul-block :is(p, li) {
+    font-size: 20px;
+}
+
+.reveal .kul-block p {
+    margin: 0 0 8px;
+}
+
+/* Conclusion line under a slide's content */
+
+.reveal .kul-takeaway {
+    margin-top: 22px;
+    border-top: 1px solid var(--kul-hairline);
+    padding-top: 10px;
+    color: var(--kul-blue);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.reveal .kul-takeaway::before {
+    content: '→ ';
 }
 
 /* Solid KU Leuven blue call-out box with white text */
@@ -444,7 +628,7 @@
 /* Small or secondary text */
 
 .reveal .kul-small {
-    font-size: 24px;
+    font-size: 18px;
 }
 
 /* ===== reveal.js chrome ===== */

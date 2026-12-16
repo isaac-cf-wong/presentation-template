@@ -36,9 +36,11 @@ function addCustomKeyboardShortcuts() {
     })
 }
 
-// Theme toggle functionality (example)
+// Theme toggle functionality (example). Only a deck whose theme link has
+// id="theme" (plain.html) can switch; the KU Leuven deck has a fixed theme.
 function toggleTheme() {
     const themeLink = document.getElementById('theme')
+    if (!themeLink) return
     const currentTheme = themeLink.getAttribute('href')
 
     if (currentTheme.includes('black')) {
@@ -162,7 +164,8 @@ const PresentationUtils = {
     exportState: function () {
         return {
             currentSlide: this.getCurrentSlideInfo(),
-            theme: document.getElementById('theme').getAttribute('href'),
+            theme:
+                document.getElementById('theme')?.getAttribute('href') ?? null,
             titles: this.getSlideTitles(),
         }
     },

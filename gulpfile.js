@@ -53,8 +53,8 @@ function copyFiles() {
             // Create dist directory
             fs.mkdirSync('dist', { recursive: true })
 
-            // Copy the HTML entry points (default and KU Leuven decks)
-            ;['index.html', 'kuleuven.html'].forEach((file) => {
+            // Copy the HTML entry points (KU Leuven default and plain decks)
+            ;['index.html', 'plain.html'].forEach((file) => {
                 if (fs.existsSync(file)) {
                     fs.copyFileSync(file, `dist/${file}`)
                     console.log(`✅ Copied ${file}`)

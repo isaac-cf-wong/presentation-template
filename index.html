@@ -4,57 +4,44 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <title>Presentation Template</title>
+        <title>KU Leuven Presentation</title>
         <meta
             name="description"
-            content="A modern presentation built with reveal.js"
+            content="A presentation in the KU Leuven house style, built with reveal.js"
         />
         <meta name="author" content="Your Name" />
 
-        <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
         <link rel="stylesheet" href="node_modules/reveal.js/dist/reveal.css" />
-        <!-- Theme CSS (change theme here) -->
         <link
             rel="stylesheet"
             href="node_modules/reveal.js/dist/theme/white.css"
-            id="theme"
         />
         <link
             rel="stylesheet"
             href="node_modules/reveal.js/dist/plugin/highlight/monokai.css"
         />
+        <!-- KU Leuven house style, then your own overrides -->
+        <link rel="stylesheet" href="css/kuleuven.css" />
         <link rel="stylesheet" href="css/custom.css" />
     </head>
 
     <body>
-        <!-- Optional footer shown on every slide. Edit or remove as needed. -->
-        <div class="deck-footer">
-            Your Name | Presentation Title | Venue · Date
-        </div>
-
         <div class="reveal">
             <div class="slides">
                 <!--
-          Each section loads a Markdown file via reveal.js's built-in data-markdown.
-          Use data-separator-vertical to split a single .md file into vertical slides.
+          Each section loads a Markdown file; --- on its own line splits a
+          file into several slides. Pick a layout per slide with a
+          ".slide: class=..." comment at the top of the slide:
+            kul-title    title slide
+            kul-section  section header (add "white" for no background)
+            kul-end      closing slide
+          Slides without a class use the standard content layout.
         -->
                 <section data-markdown="slides/01-title.md"></section>
 
-                <section data-markdown="slides/02-about.md"></section>
+                <section data-markdown="slides/02-content.md"></section>
 
-                <!-- Vertical group: overview → code → math, separated by --- in the .md file -->
-                <section
-                    data-markdown="slides/03-features.md"
-                    data-separator-vertical="^---$"
-                ></section>
-
-                <!-- Vertical group: getting started → themes, separated by --- in the .md file -->
-                <section
-                    data-markdown="slides/04-getting-started.md"
-                    data-separator-vertical="^---$"
-                ></section>
-
-                <section data-markdown="slides/05-conclusion.md"></section>
+                <section data-markdown="slides/03-end.md"></section>
             </div>
         </div>
 
@@ -65,25 +52,32 @@
         <script src="node_modules/reveal.js/dist/plugin/math.js"></script>
         <script src="node_modules/reveal.js/dist/plugin/search.js"></script>
         <script src="node_modules/reveal.js/dist/plugin/zoom.js"></script>
+        <script src="js/kuleuven.js"></script>
         <script src="js/custom.js"></script>
 
         <script>
             Reveal.initialize({
-                controls: true,
-                controlsTutorial: true,
-                progress: true,
-                slideNumber: 'c/t',
-                hash: true,
-                center: true,
-                touch: true,
+                // The KU Leuven layouts are drawn on a fixed 1280 x 720
+                // canvas; keep these four settings as they are.
                 width: 1280,
                 height: 720,
-                margin: 0.075,
+                margin: 0,
+                center: false,
+
+                // Footer bar shown on every content slide.
+                kuleuven: {
+                    footer: 'Faculty, department, unit',
+                    date: '',
+                },
+
+                // The navigation arrows would cover the footer logo; use the
+                // keyboard, a clicker or swipe gestures instead.
+                controls: false,
+                progress: true,
+                slideNumber: false,
+                hash: true,
                 transition: 'fade',
-                transitionSpeed: 'default',
                 backgroundTransition: 'fade',
-                viewDistance: 3,
-                mobileViewDistance: 2,
                 plugins: [
                     RevealMarkdown,
                     RevealHighlight,
