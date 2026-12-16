@@ -19,6 +19,11 @@ A modern, responsive presentation template built with
 authored as Markdown files in `slides/` and loaded into `index.html` via
 reveal.js's built-in `data-markdown` support.
 
+The default deck (`index.html`) follows the KU Leuven house style, with content
+slides set in an academic style: compact titles over a thin rule, beamer-like
+blocks, booktabs tables. A neutral deck without the KU Leuven branding is kept
+as `plain.html`.
+
 ## ✨ Features
 
 - 📱 **Responsive Design** - Works on desktop, tablet, and mobile
@@ -95,18 +100,21 @@ reveal.js's built-in `data-markdown` support.
 
 ```console
 presentation-template/
-├── index.html                # Main reveal.js entry point
+├── index.html                # Default deck: KU Leuven academic style
+├── plain.html                # Neutral deck without KU Leuven branding
 ├── slides/                   # Markdown slide files (one per section)
-│   ├── 01-title.md
-│   ├── 02-about.md
-│   ├── 03-features.md
-│   ├── 04-getting-started.md
-│   └── 05-conclusion.md
+│   ├── 01-title.md           # Slides of the default deck
+│   ├── 02-content.md
+│   ├── 03-end.md
+│   └── plain/                # Slides of the plain deck
 ├── css/
-│   └── custom.css            # Project-specific style overrides
+│   ├── kuleuven.css          # KU Leuven house style and components
+│   ├── custom.css            # Your overrides for the default deck
+│   └── plain.css             # Styles of the plain deck
 ├── js/
+│   ├── kuleuven.js           # Adds the footer bar to content slides
 │   └── custom.js             # Custom JS (keyboard shortcuts, helpers)
-├── images/                   # Image assets (with README placeholder)
+├── images/                   # Image assets (KU Leuven logo in kuleuven/)
 ├── videos/                   # Video assets (with README placeholder)
 ├── docs/
 │   └── reveal-config.md      # Reveal.js configuration reference
@@ -129,13 +137,10 @@ Slides are authored as Markdown files under `slides/` and pulled in by
 `index.html` using reveal.js's `data-markdown` attribute. For example:
 
 ```html
-<section data-markdown="slides/02-about.md"></section>
+<section data-markdown="slides/01-title.md"></section>
 
-<!-- Split a single Markdown file into vertical slides using `---` -->
-<section
-    data-markdown="slides/03-features.md"
-    data-separator-vertical="^---$"
-></section>
+<!-- Split a single Markdown file into several slides using --- -->
+<section data-markdown="slides/02-content.md"></section>
 ```
 
 Inside a Markdown file you can use any standard reveal.js features such as
@@ -145,11 +150,86 @@ fragments, speaker notes, fenced code blocks, and KaTeX math. See
 
 To add a new slide:
 
-1. Create `slides/06-my-slide.md`
-2. Add a new `<section data-markdown="slides/06-my-slide.md"></section>` to
+1. Create `slides/04-my-slide.md`
+2. Add a new `<section data-markdown="slides/04-my-slide.md"></section>` to
    `index.html`
 
-## 🎨 Customization
+## 🏛️ KU Leuven Style (default deck)
+
+`index.html` follows the KU Leuven corporate 16:9 PowerPoint template: Arial
+type, the KU Leuven colour scheme, a blue gradient footer bar with slide number,
+footer text and logo, and the title, section and closing layouts. Content slides
+use an academic style on top of it.
+
+| File                       | Purpose                               |
+| -------------------------- | ------------------------------------- |
+| `index.html`               | Entry point and Reveal configuration  |
+| `css/kuleuven.css`         | Colours, typography and layouts       |
+| `css/custom.css`           | Your own overrides, loaded last       |
+| `js/kuleuven.js`           | Adds the footer bar to content slides |
+| `images/kuleuven/logo.png` | KU Leuven logo                        |
+| `slides/*.md`              | Example slides showing each layout    |
+
+Choose a layout at the top of a slide in Markdown:
+
+```markdown
+<!-- .slide: class="kul-title" -->
+
+# Presentation title
+
+<p class="kul-subtitle">A one-line subtitle</p>
+```
+
+| Class               | Layout                                           |
+| ------------------- | ------------------------------------------------ |
+| _(none)_            | Title over a thin rule, content, footer bar      |
+| `kul-title`         | Title slide; an image or a panel fills the right |
+| `kul-section`       | Section header on light blue                     |
+| `kul-section white` | Section header on white                          |
+| `kul-end`           | Closing slide                                    |
+
+Components for the content of a slide:
+
+| Class                   | Use                                                     |
+| ----------------------- | ------------------------------------------------------- |
+| `kul-block`             | Block: header strip (first `h3`) over a white body      |
+| `kul-block highlight`   | Block with a solid KU Leuven blue header                |
+| `kul-columns`           | Two columns; add `three` for three                      |
+| `kul-columns ruled`     | Hairlines between plain (non-block) columns             |
+| `kul-takeaway`          | Conclusion line under the content                       |
+| `kul-eyebrow`           | Small label above the title; place it after the heading |
+| `kul-box` / `kul-panel` | Solid blue call-out / light-blue panel                  |
+| `kul-small`             | Smaller text                                            |
+
+On the title slide, `kul-subtitle` sets the subtitle under the title, and a
+`kul-title-panel` holds the authors (`kul-authors`, with `kul-presenter` around
+the speaker), the affiliations (`kul-affiliations`) and partner logos
+(`kul-logos`, one `<img>` each). See `slides/01-title.md`. Tables need no class:
+they are set in booktabs style.
+
+Set the footer text and date in `Reveal.initialize` in `index.html`:
+
+```js
+kuleuven: { footer: 'Faculty, department, unit', date: '' },
+```
+
+Add `data-no-footer` to a slide to omit its footer bar. The layouts are drawn on
+a fixed 1280 × 720 canvas, so keep `width`, `height`, `margin: 0` and
+`center: false` as set in `index.html`. Put your own styles in `css/custom.css`
+rather than editing `css/kuleuven.css`, so the house style can be updated from
+the template later.
+
+The KU Leuven name and logo are trademarks of KU Leuven; use this style only for
+presentations made on behalf of KU Leuven, following its house style rules. For
+anything else, use the plain deck.
+
+## 🎨 Plain Deck
+
+`plain.html` is a neutral deck without KU Leuven branding: the reveal.js `white`
+theme plus a light "paper" palette (blue / cyan / gold accents) defined in
+`css/plain.css`, with its slides in `slides/plain/`. Open it at
+`http://localhost:8000/plain.html` after `npm start`. To make it your default,
+rename it to `index.html`.
 
 ### Themes
 
@@ -160,10 +240,7 @@ All reveal.js 6.x themes are available from
 `night`, `serif`, `simple`, `sky`, `solarized`, `white` (default),
 `white-contrast`.
 
-The template ships with the `white` theme plus a custom light "paper" palette
-(blue / cyan / gold accents) defined in `css/custom.css`.
-
-Switch themes by editing the `<link id="theme">` tag in `index.html`:
+Switch themes by editing the `<link id="theme">` tag in `plain.html`:
 
 ```html
 <link
@@ -175,65 +252,13 @@ Switch themes by editing the `<link id="theme">` tag in `index.html`:
 
 ### Custom Styling
 
-`css/custom.css` is loaded after the reveal.js theme and is the recommended
-place to override colors, fonts, and component styles. It already defines a
-small set of CSS variables (`--blue`, `--cyan`, `--gold`, `--ink`, `--paper`,
-etc.) you can tweak.
+`css/plain.css` is loaded after the reveal.js theme and is the place to override
+colors, fonts, and component styles. It defines a small set of CSS variables
+(`--blue`, `--cyan`, `--gold`, `--ink`, `--paper`, etc.) you can tweak.
 
 For a fully custom theme, copy an existing theme out of
 `node_modules/reveal.js/dist/theme/` into `css/`, edit it, and point the
 `<link id="theme">` tag at your new file.
-
-## 🏛️ KU Leuven Style
-
-`kuleuven.html` is a second deck that follows the KU Leuven corporate 16:9
-PowerPoint template: Arial type, the KU Leuven colour scheme, a blue gradient
-footer bar with slide number, footer text and logo, and the title, section and
-closing layouts.
-
-Open it at `http://localhost:8000/kuleuven.html` after `npm start`. The deck
-uses its own files, so the default theme is unaffected:
-
-| File                       | Purpose                               |
-| -------------------------- | ------------------------------------- |
-| `kuleuven.html`            | Entry point and Reveal configuration  |
-| `css/kuleuven.css`         | Colours, typography and layouts       |
-| `js/kuleuven.js`           | Adds the footer bar to content slides |
-| `images/kuleuven/logo.png` | KU Leuven logo                        |
-| `slides/kuleuven/*.md`     | Example slides showing each layout    |
-
-Choose a layout at the top of a slide in Markdown:
-
-```markdown
-<!-- .slide: class="kul-title" -->
-
-# Presentation title
-
-Your Name
-```
-
-| Class               | Layout                                    |
-| ------------------- | ----------------------------------------- |
-| _(none)_            | Title and content, with footer bar        |
-| `kul-title`         | Title slide; an image becomes the picture |
-| `kul-section`       | Section header on light blue              |
-| `kul-section white` | Section header on white                   |
-| `kul-end`           | Closing slide                             |
-
-Set the footer text and date in `Reveal.initialize` in `kuleuven.html`:
-
-```js
-kuleuven: { footer: 'Faculty, department, unit', date: '' },
-```
-
-Add `data-no-footer` to a slide to omit its footer bar. Helper classes:
-`kul-columns` (two columns), `kul-box` (solid blue call-out), `kul-panel`
-(light-blue panel) and `kul-small` (smaller text). The layouts are drawn on a
-fixed 1280 × 720 canvas, so keep `width`, `height`, `margin: 0` and
-`center: false` as set in `kuleuven.html`.
-
-The KU Leuven name and logo are trademarks of KU Leuven; use this style only for
-presentations made on behalf of KU Leuven, following its house style rules.
 
 ## 🎮 Controls
 
@@ -245,8 +270,8 @@ presentations made on behalf of KU Leuven, following its house style rules.
 - **Search**: Press `Ctrl/Cmd + Shift + F`
 - **Help**: Press `?` to see all keyboard shortcuts
 
-The template also adds `T` as a custom shortcut to toggle between the `black`
-and `white` themes (see `js/custom.js`).
+In the plain deck, `T` toggles between the `black` and `white` themes (see
+`js/custom.js`).
 
 ## 📤 Export & Deployment
 
@@ -333,7 +358,8 @@ Lighthouse runs).
 The `build` task:
 
 - 🧹 Removes any existing `dist/` directory
-- 📁 Copies `index.html`, `css/`, `js/`, `images/`, `videos/`, and `slides/`
+- 📁 Copies `index.html`, `plain.html`, `css/`, `js/`, `images/`, `videos/`, and
+  `slides/`
 - 📦 Copies the required subset of `node_modules/reveal.js/` (the `dist/` and
   `plugin/` folders) and `node_modules/reveal_external/`
 - ✅ Produces a self-contained directory ready to serve from any static host
@@ -354,18 +380,18 @@ defaults:
 
 ```javascript
 Reveal.initialize({
-    controls: true,
-    controlsTutorial: true,
+    // The KU Leuven layouts are drawn on a fixed 1280 x 720 canvas
+    width: 1280,
+    height: 720,
+    margin: 0,
+    center: false,
+    kuleuven: { footer: 'Faculty, department, unit', date: '' },
+    controls: false, // the arrows would cover the footer logo
     progress: true,
-    slideNumber: 'c/t',
+    slideNumber: false, // the footer bar shows the slide number
     hash: true,
-    center: true,
-    touch: true,
-    transition: 'slide',
-    transitionSpeed: 'default',
+    transition: 'fade',
     backgroundTransition: 'fade',
-    viewDistance: 3,
-    mobileViewDistance: 2,
     plugins: [
         RevealMarkdown,
         RevealHighlight,
@@ -376,6 +402,9 @@ Reveal.initialize({
     ],
 })
 ```
+
+`plain.html` keeps the reveal.js defaults for a centred, scaled deck with
+controls and a `c/t` slide number.
 
 See [`docs/reveal-config.md`](docs/reveal-config.md) for a wider tour of useful
 options, or the

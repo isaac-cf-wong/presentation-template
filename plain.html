@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Presentation Template (plain)</title>
+        <meta
+            name="description"
+            content="A modern presentation built with reveal.js"
+        />
+        <meta name="author" content="Your Name" />
+
+        <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+        <link rel="stylesheet" href="node_modules/reveal.js/dist/reveal.css" />
+        <!-- Theme CSS (change theme here) -->
+        <link
+            rel="stylesheet"
+            href="node_modules/reveal.js/dist/theme/white.css"
+            id="theme"
+        />
+        <link
+            rel="stylesheet"
+            href="node_modules/reveal.js/dist/plugin/highlight/monokai.css"
+        />
+        <link rel="stylesheet" href="css/plain.css" />
+    </head>
+
+    <body>
+        <!-- Optional footer shown on every slide. Edit or remove as needed. -->
+        <div class="deck-footer">
+            Your Name | Presentation Title | Venue · Date
+        </div>
+
+        <div class="reveal">
+            <div class="slides">
+                <!--
+          Each section loads a Markdown file via reveal.js's built-in data-markdown.
+          Use data-separator-vertical to split a single .md file into vertical slides.
+        -->
+                <section data-markdown="slides/plain/01-title.md"></section>
+
+                <section data-markdown="slides/plain/02-about.md"></section>
+
+                <!-- Vertical group: overview → code → math, separated by --- in the .md file -->
+                <section
+                    data-markdown="slides/plain/03-features.md"
+                    data-separator-vertical="^---$"
+                ></section>
+
+                <!-- Vertical group: getting started → themes, separated by --- in the .md file -->
+                <section
+                    data-markdown="slides/plain/04-getting-started.md"
+                    data-separator-vertical="^---$"
+                ></section>
+
+                <section
+                    data-markdown="slides/plain/05-conclusion.md"
+                ></section>
+            </div>
+        </div>
+
+        <script src="node_modules/reveal.js/dist/reveal.js"></script>
+        <script src="node_modules/reveal.js/dist/plugin/notes.js"></script>
+        <script src="node_modules/reveal.js/dist/plugin/markdown.js"></script>
+        <script src="node_modules/reveal.js/dist/plugin/highlight.js"></script>
+        <script src="node_modules/reveal.js/dist/plugin/math.js"></script>
+        <script src="node_modules/reveal.js/dist/plugin/search.js"></script>
+        <script src="node_modules/reveal.js/dist/plugin/zoom.js"></script>
+        <script src="js/custom.js"></script>
+
+        <script>
+            Reveal.initialize({
+                controls: true,
+                controlsTutorial: true,
+                progress: true,
+                slideNumber: 'c/t',
+                hash: true,
+                center: true,
+                touch: true,
+                width: 1280,
+                height: 720,
+                margin: 0.075,
+                transition: 'fade',
+                transitionSpeed: 'default',
+                backgroundTransition: 'fade',
+                viewDistance: 3,
+                mobileViewDistance: 2,
+                plugins: [
+                    RevealMarkdown,
+                    RevealHighlight,
+                    RevealNotes,
+                    RevealMath.KaTeX,
+                    RevealSearch,
+                    RevealZoom,
+                ],
+            })
+        </script>
+    </body>
+</html>

@@ -3,14 +3,14 @@
 1. Clone or use this template repository
 2. Run `npm install` to install dependencies
 3. Start the dev server with `npm start`
-4. Edit `index.html` to reference your slide files
+4. Edit `plain.html` to reference your slide files
 5. Write slides in Markdown in the `slides/` directory
 
 ---
 
 ## Available Themes
 
-Change the theme by editing the CSS link in `index.html`:
+Change the theme by editing the CSS link in `plain.html`:
 
 | Theme     | Style                      |
 | --------- | -------------------------- |
