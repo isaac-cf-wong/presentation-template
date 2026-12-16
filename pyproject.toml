@@ -22,6 +22,7 @@ dynamic = ["version"]
 [dependency-groups]
 dev = ["prek>=0.6.1"]
 release = ["git-cliff>=2.14.2"]
+test = ["pytest>=9.2.0"]
 
 [project.urls]
 Documentation = "https://isaac-cf-wong.github.io/presentation-template"
@@ -35,3 +36,8 @@ source = "vcs"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/foo"]
+
+[tool.pytest.ini_options]
+# scripts/ holds the release tooling the tests import; it is not part of the deck.
+pythonpath = ["scripts"]
+testpaths = ["tests"]
