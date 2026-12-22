@@ -638,6 +638,34 @@
 }
 
 /* ===== Print / PDF export ===== */
+
+/* In the print view each PDF page is exactly one slide, so nothing needs to
+   bleed past its edges. Without this, reveal measures the bleed as slide
+   content and spreads every slide over several pages. */
+
+html.reveal-print {
+    --kul-bleed: 0px;
+}
+
+/* reveal's print stylesheet zeroes every slide's padding with !important,
+   and this layout is built on that padding. Restore the values above. */
+
+html.reveal-print .reveal .slides section:not(.stack) {
+    padding: 22px 60px calc(var(--kul-footer-height) + 10px) !important;
+}
+
+html.reveal-print .reveal .slides section.kul-title {
+    padding: 566px 580px 0 60px !important;
+}
+
+html.reveal-print .reveal .slides section.kul-section {
+    padding: 458px 580px 0 60px !important;
+}
+
+html.reveal-print .reveal .slides section.kul-end {
+    padding: 598px 60px 0 !important;
+}
+
 @media print {
     .reveal .fragment {
         opacity: 1 !important;
